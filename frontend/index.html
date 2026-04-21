@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Disease Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🏥 Skin Disease Prediction</h1>
+            <p class="subtitle">Upload a skin image for AI-powered disease prediction</p>
+            
+            <div class="upload-section">
+                <div class="file-input-wrapper">
+                    <input type="file" id="imageInput" accept="image/*">
+                    <label for="imageInput" class="file-label">
+                        <span class="upload-icon">📤</span>
+                        <span>Choose Image</span>
+                    </label>
+                </div>
+                
+                <div id="previewContainer" class="preview-container hidden">
+                    <img id="imagePreview" alt="Preview">
+                    <button id="removeImage" class="btn-remove">✕</button>
+                </div>
+
+                <div id="fileName" class="file-name"></div>
+
+                <button id="predictBtn" class="btn-primary" disabled>
+                    <span id="btnText">Analyze Image</span>
+                    <span id="spinner" class="spinner hidden"></span>
+                </button>
+            </div>
+
+            <div id="resultContainer" class="result-container hidden">
+                <div class="result-card">
+                    <h2>Prediction Result</h2>
+                    
+                    <div class="result-main">
+                        <div class="disease-name">
+                            <span class="label">Disease:</span>
+                            <span id="diseaseName" class="value"></span>
+                        </div>
+                        
+                        <div class="confidence">
+                            <span class="label">Confidence:</span>
+                            <div class="confidence-bar">
+                                <div id="confidenceBar" class="confidence-fill"></div>
+                                <span id="confidenceText" class="confidence-text"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="allPredictionsContainer" class="all-predictions-container hidden">
+                        <h3>All Predictions</h3>
+                        <div id="allPredictionsList" class="predictions-list"></div>
+                    </div>
+
+                    <button id="resetBtn" class="btn-secondary">Predict Another Image</button>
+                </div>
+            </div>
+
+            <div id="errorContainer" class="error-container hidden">
+                <div class="error-card">
+                    <span class="error-icon">⚠️</span>
+                    <h3>Error</h3>
+                    <p id="errorMessage"></p>
+                    <button id="closeError" class="btn-secondary">Close</button>
+                </div>
+            </div>
+
+            <div id="loadingContainer" class="loading-container hidden">
+                <div class="loader"></div>
+                <p>Processing your image...</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚕️ This tool is for educational purposes only and should not be used for clinical diagnosis.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
